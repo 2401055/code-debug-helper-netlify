@@ -1,0 +1,81 @@
+# Netlify configuration for Code Debug Helper
+# This file configures the build process and deployment settings
+# Database-independent deployment
+
+[build]
+  # Build command - builds the client and prepares the server
+  command = "npm run build"
+  # Directory to publish (the built client files)
+  publish = "dist/public"
+  # Directory for Netlify Functions
+  functions = "netlify/functions"
+
+[dev]
+  # Local development command
+  command = "npm run dev"
+  port = 3000
+  # Framework detection
+  framework = "vite"
+
+# Redirect all API requests to the serverless function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# Redirect all unmatched routes to index.html for SPA routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Environment variables (set these in Netlify dashboard)
+# OPENAI_API_KEY = "your-key-here"
+# DATABASE_URL is not required for this deployment
+
+[context.production]
+  command = "npm run build"
+  publish = "dist/public"
+  environment = { NODE_ENV = "production" }
+
+[context.deploy-preview]
+  command = "npm run build"
+  publish = "dist/public"
+  environment = { NODE_ENV = "production" }
+
+[context.branch-deploy]
+  command = "npm run build"
+  publish = "dist/public"
+  environment = { NODE_ENV = "production" }
+
+# Headers for security and performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Access-Control-Allow-Origin = "*"
+
+# Cache control for static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

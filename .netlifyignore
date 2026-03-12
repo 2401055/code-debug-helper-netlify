@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Development files
+.env.local
+.env.*.local
+.manus-logs/
+.manus/
+
+# Build artifacts
+dist/
+build/
+.vite/
+.next/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md
+CHANGELOG.md
+docs/
+
+# Source files (we only need the built output)
+client/src/
+server/
+shared/
+*.ts
+*.tsx
+tsconfig.json
+vite.config.ts
+vitest.config.ts
+drizzle.config.ts
+components.json
+.prettierrc
+.prettierignore
+patches/
+todo.md
